@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'login_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -26,6 +25,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     // Initialize controllers with default values
     _nameController.text = "John Doe";
     _emailController.text = "johndoe@example.com";
+    _buildUserProfile();
   }
 
   @override
