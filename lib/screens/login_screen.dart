@@ -38,14 +38,12 @@ class LoginScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextButton(
-                    onPressed: () {
-                      // Implement forgot password logic here
-                    },
+                    onPressed: () {},
                     child: const Text("Forgot Password?"),
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      // Implement login logic here
+                      Navigator.pushReplacementNamed(context, '/dashboard');
                     },
                     child: const Text("Log In"),
                   ),
@@ -58,15 +56,11 @@ class LoginScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   OutlinedButton(
-                    onPressed: () {
-                      // Handle Apple sign in
-                    },
+                    onPressed: () {},
                     child: const Text("Apple Account"),
                   ),
                   OutlinedButton(
-                    onPressed: () {
-                      // Handle Google sign in
-                    },
+                    onPressed: () {},
                     child: const Text("Google Account"),
                   ),
                 ],
@@ -75,10 +69,7 @@ class LoginScreen extends StatelessWidget {
               Center(
                 child: TextButton(
                   onPressed: () {
-                    Navigator.pushNamed(
-                      context,
-                      '/register',
-                    ); // Navigate to RegisterScreen
+                    Navigator.pushNamed(context, '/register');
                   },
                   child: const Text("Create an Account"),
                 ),

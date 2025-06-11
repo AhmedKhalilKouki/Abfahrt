@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class RegisterScreen extends StatelessWidget {
+  const RegisterScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -10,66 +12,71 @@ class RegisterScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              const Text(
                 "Welcome to Abfahrt",
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 8),
-              Text(
+              const SizedBox(height: 8),
+              const Text(
                 "Ready to Register?\nCreate an account to access all features.",
               ),
-              SizedBox(height: 24),
-              TextField(
+              const SizedBox(height: 24),
+              const TextField(
                 decoration: InputDecoration(
                   labelText: 'Email',
                   border: OutlineInputBorder(),
                 ),
               ),
-              SizedBox(height: 16),
-              TextField(
+              const SizedBox(height: 16),
+              const TextField(
                 obscureText: true,
                 decoration: InputDecoration(
                   labelText: 'Password',
                   border: OutlineInputBorder(),
                 ),
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () {},
-                child: SizedBox(
+                onPressed: () {
+                  Navigator.pushReplacementNamed(context, '/dashboard');
+                },
+                child: const SizedBox(
                   width: double.infinity,
                   child: Center(child: Text("Register")),
                 ),
               ),
-              SizedBox(height: 16),
-              Center(child: Text("Or")),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
+              const Center(child: Text("Or")),
+              const SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   OutlinedButton(
                     onPressed: () {},
-                    child: Text("Apple Account"),
+                    child: const Text("Apple Account"),
                   ),
                   OutlinedButton(
                     onPressed: () {},
-                    child: Text("Google Account"),
+                    child: const Text("Google Account"),
                   ),
                 ],
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               Center(
                 child: TextButton(
                   onPressed: () {
-                    Navigator.pop(context); // Back to login
+                    Navigator.pop(context);
                   },
-                  child: Text("Already have an account? Log In"),
+                  child: const Text("Already have an account? Log In"),
                 ),
               ),
-              Divider(height: 32),
-              Text("Need Help?", style: TextStyle(fontWeight: FontWeight.bold)),
-              SizedBox(height: 8),
-              Column(
+              const Divider(height: 32),
+              const Text(
+                "Need Help?",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text("✅ I didn’t receive an email"),
