@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import'package:pie_chart/pie_chart.dart';
+import 'calendar_screen.dart';
 
 
 
@@ -69,6 +70,25 @@ class DashboardScreen extends StatelessWidget {
                 minimumSize: const Size.fromHeight(48),
               ),
             ),
+
+            const SizedBox(height: 8),
+
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const CalendarScreen()),
+                );
+              },
+              child: const Text("View Calendar"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.black,
+                side: const BorderSide(color: Colors.black),
+                minimumSize: const Size.fromHeight(48),
+              ),
+            ),
+
 
             const SizedBox(height: 24),
 
