@@ -24,3 +24,4 @@ flutter:
 
   assets:
     - assets/images/shape.svg
+    - assets/questions.json

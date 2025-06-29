@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import'package:pie_chart/pie_chart.dart';
 import 'calendar_screen.dart';
+import 'quiz_screen.dart';
 
 
 
@@ -48,6 +49,24 @@ class DashboardScreen extends StatelessWidget {
             ),
 
             ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const QuizScreen()),
+                );
+              },
+              child: const Text("Start Theory Quiz"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.black,
+                side: const BorderSide(color: Colors.black),
+                minimumSize: const Size.fromHeight(48),
+              ),
+            ),
+            const SizedBox(height: 8),
+
+
+            ElevatedButton(
               onPressed: () {},
               child: const Text("Book Lesson"),
               style: ElevatedButton.styleFrom(
@@ -88,7 +107,6 @@ class DashboardScreen extends StatelessWidget {
                 minimumSize: const Size.fromHeight(48),
               ),
             ),
-
 
             const SizedBox(height: 24),
 

@@ -1,0 +1,19 @@
+[
+  {
+    "question": "Was bedeutet dieses Verkehrszeichen?",
+    "answers": ["Vorfahrt gewähren", "Stop", "Einbahnstraße"],
+    "correctIndex": 0
+  },
+
+  {
+    "question": "Wodurch kann eine Gefährdung entstehen, wenn Sie zu langsam fahren?",
+    "answers": ["Der nachfolgende Verkehr wird behindert", "Ich spare Kraftstoff und fahre sicherer", "Ich halte den Verkehr automatisch flüssig"],
+    "correctIndex": 0
+  },
+
+  {
+    "question": "Wie verhalten Sie sich bei Nebel?",
+    "answers": ["Schneller fahren", "Abblendlicht einschalten", "Fernlicht einschalten"],
+    "correctIndex": 1
+  }
+]
