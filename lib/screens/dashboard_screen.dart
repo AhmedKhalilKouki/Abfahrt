@@ -5,8 +5,7 @@ import 'package:pie_chart/pie_chart.dart';
 import 'calendar_screen.dart';
 import 'quiz_screen.dart';
 import 'payment_screen.dart';
-//import 'theory_screen.dart';
-//import 'progress_screen.dart';
+import 'progress_screen.dart';
 import 'settings_screen.dart'; // Import the SettingsScreen
 
 final Map<String, double> dataMap = {
@@ -226,7 +225,7 @@ class DashboardScreen extends StatelessWidget {
             case 3:
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const PaymentScreen()),
+                MaterialPageRoute(builder: (context) => ProgressScreen()),
               );
               break;
             case 4:
