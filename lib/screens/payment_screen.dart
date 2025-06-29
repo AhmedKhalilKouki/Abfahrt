@@ -1,5 +1,5 @@
+import 'package:abfahrt/screens/quiz_screen.dart';
 import 'package:flutter/material.dart';
-import 'dart:math';
 
 // Import all the necessary screens for navigation
 import 'settings_screen.dart';
@@ -372,9 +372,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             case 1:
               Navigator.pushReplacement(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const DashboardScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const QuizScreen()),
               );
               break;
             case 2:
@@ -412,9 +410,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   IconData _getIconForCategory(String category) {
     switch (category) {
-      case 'Theorieunterricht':
+      case 'Theory Lessons':
         return Icons.menu_book;
-      case 'Fahrstunden':
+      case 'Driving Lessons':
         return Icons.drive_eta;
       case 'Exam Fee':
         return Icons.grading;

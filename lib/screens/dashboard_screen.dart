@@ -214,7 +214,7 @@ class DashboardScreen extends StatelessWidget {
             case 1:
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                MaterialPageRoute(builder: (context) => const QuizScreen()),
               );
               break;
             case 2:
