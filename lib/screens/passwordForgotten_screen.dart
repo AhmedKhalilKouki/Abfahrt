@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class PasswordForgottenScreen extends StatelessWidget {
   const PasswordForgottenScreen({super.key});
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -29,11 +30,11 @@ class PasswordForgottenScreen extends StatelessWidget {
               const SizedBox(height: 20),
               const Row(
                 children: [
-                  const Icon(Icons.drive_eta, size: 40, color: Colors.blue),
-                  const SizedBox(width: 10),
+                  Icon(Icons.drive_eta, size: 40, color: Colors.blue),
+                  SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Text(
                         "Reset Your Password",
                         style: TextStyle(fontWeight: FontWeight.bold),
@@ -46,7 +47,7 @@ class PasswordForgottenScreen extends StatelessWidget {
               const SizedBox(height: 20),
               const Text("Email Address"),
               const TextField(
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: "Email Address",
                   hintText: "Enter your Email",
                   border: OutlineInputBorder(),
