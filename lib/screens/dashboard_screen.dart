@@ -3,6 +3,7 @@ import 'package:pie_chart/pie_chart.dart';
 
 // Import all the screens needed for navigation
 import 'calendar_screen.dart';
+import 'quiz_screen.dart';
 import 'payment_screen.dart';
 //import 'theory_screen.dart';
 //import 'progress_screen.dart';
@@ -74,6 +75,24 @@ class DashboardScreen extends StatelessWidget {
                 child: const Text("View Details ➤"),
               ),
             ),
+
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const QuizScreen()),
+                );
+              },
+              child: const Text("Start Theory Quiz"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.black,
+                side: const BorderSide(color: Colors.black),
+                minimumSize: const Size.fromHeight(48),
+              ),
+            ),
+            const SizedBox(height: 8),
+
             ElevatedButton(
               onPressed: () {
                 // Navigate to calendar screen to book a lesson
@@ -128,6 +147,7 @@ class DashboardScreen extends StatelessWidget {
                 minimumSize: const Size.fromHeight(48),
               ),
             ),
+
             const SizedBox(height: 24),
             const Text(
               "Theory Learning Progress",

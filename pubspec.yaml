@@ -25,3 +25,4 @@ flutter:
   assets:
     - assets/images/shape.svg
     - assets/images/logo_abfahrt.svg
+    - assets/questions.json
