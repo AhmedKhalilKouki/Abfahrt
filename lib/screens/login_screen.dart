@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import'passwordForgotten_screen.dart';
 import'package:abfahrt/screens/register_screen.dart';
-
+import 'dashboard_screen.dart';
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
@@ -69,6 +69,8 @@ class LoginScreen extends StatelessWidget {
                   const Spacer(),
                   ElevatedButton(
                     onPressed: () {
+                      Navigator.push(context,MaterialPageRoute(builder: (context)=>const DashboardScreen()),
+                      );
 
 
                     },
