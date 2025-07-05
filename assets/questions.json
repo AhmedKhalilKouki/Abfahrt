@@ -1,19 +1,46 @@
 [
   {
     "question": "Was bedeutet dieses Verkehrszeichen?",
-    "answers": ["Vorfahrt gewähren", "Stop", "Einbahnstraße"],
+    "image": "assets/images/stop_sign.png",
+    "answers": [
+      "Halt! Vorfahrt gewähren",
+      "Verbot für Fahrzeuge aller Art",
+      "Vorfahrtstraße",
+      "Halt! Hier Polizeikontrolle"
+    ],
     "correctIndex": 0
   },
-
   {
-    "question": "Wodurch kann eine Gefährdung entstehen, wenn Sie zu langsam fahren?",
-    "answers": ["Der nachfolgende Verkehr wird behindert", "Ich spare Kraftstoff und fahre sicherer", "Ich halte den Verkehr automatisch flüssig"],
-    "correctIndex": 0
+    "question": "Wie verhalten Sie sich bei Nebel mit Sicht unter 50 m?",
+    "image": "assets/images/frog_road.jpg",
+    "answers": [
+      "Mit Fernlicht fahren",
+      "Nicht schneller als 50 km/h fahren",
+      "Dauerhaft hupen",
+      "Anhalten und Warnblinker einschalten"
+    ],
+    "correctIndex": 1
   },
-
   {
-    "question": "Wie verhalten Sie sich bei Nebel?",
-    "answers": ["Schneller fahren", "Abblendlicht einschalten", "Fernlicht einschalten"],
+    "question": "Was ist beim Einfahren in einen Kreisverkehr zu beachten?",
+    "image": "assets/images/roundabout.jpg",
+    "answers": [
+      "Links blinken beim Einfahren",
+      "Rechts vor links gilt",
+      "Warten auf Fahrzeuge im Kreis",
+      "Immer rechts blinken"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "question": "Was ist bei dieser Ampel mit grünem Pfeil erlaubt?",
+    "image": "assets/images/green_arrow.png",
+    "answers": [
+      "Sofort rechts abbiegen ohne Anhalten",
+      "Bei Rot vorsichtig rechts abbiegen nach Anhalten",
+      "Links abbiegen erlaubt",
+      "Geradeaus fahren mit Vorrang"
+    ],
     "correctIndex": 1
   }
 ]

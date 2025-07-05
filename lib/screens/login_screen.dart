@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
-import'passwordForgotten_screen.dart';
-import'package:abfahrt/screens/register_screen.dart';
+import 'register_screen.dart';
 import 'dashboard_screen.dart';
+import 'user_repository.dart';
+import 'contact_support_widget.dart';
+
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final TextEditingController emailController = TextEditingController();
+    final TextEditingController passwordController = TextEditingController();
+
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -15,15 +20,11 @@ class LoginScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              const Text(
-                'Welcome to Abfahrt',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
+              const Text('Welcome to Abfahrt',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
-              const Text(
-                'Your journey to a new license begins here!',
-                style: TextStyle(color: Colors.grey),
-              ),
+              const Text('Your journey to a new license begins here!',
+                  style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 32),
               Row(
                 children: const [
@@ -39,8 +40,9 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               const Text("Email", style: TextStyle(fontWeight: FontWeight.bold)),
-              const TextField(
-                decoration: InputDecoration(
+              TextField(
+                controller: emailController,
+                decoration: const InputDecoration(
                   hintText: 'Enter your email',
                   helperText: "We'll never share your email.",
                   border: OutlineInputBorder(),
@@ -48,9 +50,10 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const Text("Password", style: TextStyle(fontWeight: FontWeight.bold)),
-              const TextField(
+              TextField(
+                controller: passwordController,
                 obscureText: true,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   hintText: 'Enter your password',
                   helperText: "Make it secure!",
                   border: OutlineInputBorder(),
@@ -59,20 +62,34 @@ class LoginScreen extends StatelessWidget {
               const SizedBox(height: 16),
               Row(
                 children: [
-                  TextButton(onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const PasswordForgottenScreen()),
-                    );
-
-                  }, child: const Text('Forgot Password?')),
                   const Spacer(),
                   ElevatedButton(
                     onPressed: () {
-                      Navigator.push(context,MaterialPageRoute(builder: (context)=>const DashboardScreen()),
-                      );
+                      final email = emailController.text.trim();
+                      final password = passwordController.text;
 
+                      final success = UserRepository.login(email, password);
 
+                      if (success) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const DashboardScreen()),
+                        );
+                      } else {
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text("Login Failed"),
+                            content: const Text("Invalid email or password."),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: const Text("OK"),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
                     },
                     style: ElevatedButton.styleFrom(backgroundColor: Colors.black),
                     child: const Text('Log In'),
@@ -86,9 +103,7 @@ class LoginScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: () {
-
-                      },
+                      onPressed: () {},
                       icon: const Icon(Icons.apple),
                       label: const Text('Apple Account'),
                     ),
@@ -96,9 +111,7 @@ class LoginScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: () {
-
-                      },
+                      onPressed: () {},
                       icon: const Icon(Icons.g_mobiledata),
                       label: const Text('Google Account'),
                     ),
@@ -107,13 +120,12 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: ()
-
-                {Navigator.push(
-                  context,MaterialPageRoute(builder: (context)=>const RegisterScreen()),
-                );
-                  },
-
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const RegisterScreen()),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.black,
                   shape: RoundedRectangleBorder(),
@@ -122,12 +134,15 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               Center(
-                child: Column(
-                  children: const [
-                    Icon(Icons.phone, size: 24),
-                    SizedBox(height: 4),
-                    Text('Contact Us'),
-                  ],
+                child: TextButton.icon(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => const ContactSupportWidget(),
+                    );
+                  },
+                  icon: const Icon(Icons.phone),
+                  label: const Text('Contact Us'),
                 ),
               ),
             ],

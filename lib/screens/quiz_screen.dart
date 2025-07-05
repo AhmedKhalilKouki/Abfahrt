@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
 
-// Question-Klasse
+// Question-Klasse mit Bild
 class Question {
   final String questionText;
   final List<String> answers;
   final int correctIndex;
+  final String? imagePath; // Optionales Bild
 
   Question({
     required this.questionText,
     required this.answers,
     required this.correctIndex,
+    this.imagePath,
   });
 
   factory Question.fromJson(Map<String, dynamic> json) {
@@ -18,6 +20,7 @@ class Question {
       questionText: json['question'],
       answers: List<String>.from(json['answers']),
       correctIndex: json['correctIndex'],
+      imagePath: json['image'],
     );
   }
 }
@@ -104,7 +107,7 @@ class _QuizScreenState extends State<QuizScreen> {
     final question = questions[currentQuestion];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Theory Quiz')),
+      appBar: AppBar(title: const Text('Theorie Quiz')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -114,6 +117,14 @@ class _QuizScreenState extends State<QuizScreen> {
               'Frage ${currentQuestion + 1} von ${questions.length}',
               style: const TextStyle(fontSize: 16),
             ),
+            const SizedBox(height: 16),
+            if (question.imagePath != null)
+              Center(
+                child: Image.asset(
+                  question.imagePath!,
+                  height: 150,
+                ),
+              ),
             const SizedBox(height: 16),
             Text(
               question.questionText,
@@ -150,7 +161,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   onPressed: nextQuestion,
                   child: const Text('Nächste Frage'),
                 ),
-              )
+              ),
           ],
         ),
       ),

@@ -8,11 +8,18 @@ environment:
 
 dependencies:
   flutter:
+
     sdk: flutter
+
+  intl: ^0.20.2
+
+
   pie_chart: ^5.1.0
   flutter_svg: ^2.0.0
   cupertino_icons: ^1.0.8
   table_calendar: ^3.0.8
+  shared_preferences: ^2.2.2
+
 
 dev_dependencies:
   flutter_test:
@@ -26,3 +33,12 @@ flutter:
     - assets/images/shape.svg
     - assets/images/logo_abfahrt.svg
     - assets/questions.json
+    - assets/questions.json
+
+    - assets/images/frog_road.jpg
+    - assets/images/stop_sign.png
+    - assets/images/roundabout.jpg
+    - assets/images/green_arrow.png
+
+
+
