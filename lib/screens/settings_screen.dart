@@ -1,224 +1,127 @@
 import 'package:flutter/material.dart';
 import 'login_screen.dart';
-import 'user_repository.dart'; // Benutzer-Datenquelle (z. B. zuletzt eingeloggter User)
+import 'user_repository.dart';
+import 'contact_support_widget.dart';
+import 'help_widget.dart';
 
-class SettingsScreen extends StatefulWidget {
+class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
-  _SettingsScreenState createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends State<SettingsScreen> {
-  final TextEditingController _emailController = TextEditingController();
-
-  bool _isDarkMode = false;
-  bool _pushNotificationsEnabled = true;
-
-  @override
-  void initState() {
-    super.initState();
-
-    // Beispiel: Letzten eingeloggten Benutzer anzeigen
-    _emailController.text = UserRepository.lastLoggedInUser ?? "user@example.com";
-  }
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    // Fetch the logged-in user's data
+    final user = UserRepository.lastLoggedInUser;
+    final String userName =
+        '${user?['firstName'] ?? 'User'} ${user?['lastName'] ?? ''}';
+    final String userEmail = user?['email'] ?? 'No email available';
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Settings & Profile'),
+        title: const Text('Settings'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: SingleChildScrollView(
+      body: ListView(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildUserProfile(),
-            const SizedBox(height: 32),
-
-            _buildSectionHeader('Profile Information'),
-            _buildEditableField(
-              labelText: 'Email',
-              controller: _emailController,
-            ),
-            const SizedBox(height: 32),
-
-            _buildSectionHeader('Theme & Notifications'),
-            _buildSettingTileWithToggle(
-              icon: Icons.nightlight_round,
-              title: 'Theme Switcher',
-              subtitle: _isDarkMode ? 'Dark Mode' : 'Light Mode',
-              value: _isDarkMode,
-              onChanged: (value) {
-                setState(() {
-                  _isDarkMode = value;
-                });
-              },
-            ),
-            const Divider(),
-            _buildSettingTileWithSwitch(
-              icon: Icons.notifications,
-              title: 'Push Notifications',
-              subtitle: _pushNotificationsEnabled ? 'Enabled' : 'Disabled',
-              value: _pushNotificationsEnabled,
-              onChanged: (value) {
-                setState(() {
-                  _pushNotificationsEnabled = value;
-                });
-              },
-            ),
-            const SizedBox(height: 32),
-
-            _buildSectionHeader('Privacy & Support'),
-            _buildSettingTile(
-              icon: Icons.lock,
-              title: 'Data Privacy Info',
-              subtitle: 'View our privacy policy',
-            ),
-            const Divider(),
-            _buildSettingTile(
-              icon: Icons.phone,
-              title: 'Support/Contact',
-              subtitle: 'Need help? Contact us!',
-            ),
-            const SizedBox(height: 32),
-
-            Row(
-              children: [
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black,
-                      side: const BorderSide(color: Colors.black),
+        children: [
+          // User Profile Section
+          Row(
+            children: [
+              const CircleAvatar(
+                radius: 40,
+                backgroundColor: Colors.grey,
+                child: Icon(Icons.person, size: 50, color: Colors.white),
+              ),
+              const SizedBox(width: 16),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    userName,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
                     ),
-                    child: const Text('Cancel'),
                   ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (context) => const LoginScreen()),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black,
-                      foregroundColor: Colors.white,
-                    ),
-                    child: const Text('Log Out'),
+                  Text(
+                    userEmail,
+                    style: const TextStyle(fontSize: 14, color: Colors.grey),
                   ),
+                ],
+              ),
+            ],
+          ),
+          const Divider(height: 40),
+
+          // Menu Options
+          ListTile(
+            leading: const Icon(Icons.account_circle),
+            title: const Text('Account'),
+            trailing: const Icon(Icons.arrow_forward_ios),
+            onTap: () {
+              // TODO: Navigate to Account Details Screen
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.notifications),
+            title: const Text('Notifications'),
+            trailing: const Icon(Icons.arrow_forward_ios),
+            onTap: () {
+              // TODO: Navigate to Notifications Settings
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.lock),
+            title: const Text('Privacy & Security'),
+            trailing: const Icon(Icons.arrow_forward_ios),
+            onTap: () {
+              // TODO: Navigate to Privacy Settings
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.help_outline),
+            title: const Text('Help & FAQ'),
+            onTap: () => showDialog(
+              context: context,
+              builder: (_) => const HelpWidget(),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.support_agent),
+            title: const Text('Contact Support'),
+            onTap: () => showDialog(
+              context: context,
+              builder: (_) => const ContactSupportWidget(),
+            ),
+          ),
+          const Divider(height: 40),
+
+          // Logout Button
+          Center(
+            child: ElevatedButton(
+              onPressed: () {
+                UserRepository.logout();
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginScreen()),
+                  (Route<dynamic> route) => false,
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.redAccent,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 40,
+                  vertical: 12,
                 ),
-              ],
+              ),
+              child: const Text('Log Out'),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
-  }
-
-  // Nur die gespeicherte Email anzeigen
-  Widget _buildUserProfile() {
-    return Row(
-      children: [
-        CircleAvatar(
-          radius: 24,
-          backgroundColor: Colors.grey[300],
-          child: const Icon(Icons.person, color: Colors.black),
-        ),
-        const SizedBox(width: 16),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _emailController.text,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-            Text(
-              'Driving Student',
-              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSectionHeader(String title) {
-    return Text(
-      title,
-      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-    );
-  }
-
-  Widget _buildEditableField({
-    required String labelText,
-    required TextEditingController controller,
-  }) {
-    return TextField(
-      controller: controller,
-      decoration: InputDecoration(
-        labelText: labelText,
-        border: const OutlineInputBorder(),
-      ),
-    );
-  }
-
-  Widget _buildSettingTileWithToggle({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required bool value,
-    required Function(bool) onChanged,
-  }) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      subtitle: Text(subtitle),
-      trailing: Switch(value: value, onChanged: onChanged),
-    );
-  }
-
-  Widget _buildSettingTileWithSwitch({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required bool value,
-    required Function(bool) onChanged,
-  }) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      subtitle: Text(subtitle),
-      trailing: Switch(value: value, onChanged: onChanged),
-    );
-  }
-
-  Widget _buildSettingTile({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-  }) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      subtitle: Text(subtitle),
     );
   }
 }
