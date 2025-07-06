@@ -1,28 +1,51 @@
 import 'package:flutter/material.dart';
 import 'package:pie_chart/pie_chart.dart';
+import 'package:abfahrt/screens/user_repository.dart';
 
-// Import all the screens needed for navigation
 import 'calendar_screen.dart';
 import 'quiz_screen.dart';
 import 'payment_screen.dart';
 import 'progress_screen.dart';
-import 'settings_screen.dart'; // Import the SettingsScreen
+import 'settings_screen.dart';
 
 final Map<String, double> dataMap = {
-  "Correct": 65,
-  "Incorrect": 25,
-  "Unanswered": 10,
+  "Richtig": 65,
+  "Falsch": 25,
+  "Unbeantwortet": 10,
 };
 
-class DashboardScreen extends StatelessWidget {
+// ** CONVERT TO STATEFULWIDGET **
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  String _welcomeMessage = "Willkommen bei Abfahrt";
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserData();
+  }
+
+  // ** FETCH USER DATA WHEN SCREEN LOADS **
+  void _loadUserData() {
+    final user = UserRepository.lastLoggedInUser;
+    if (user != null && user['firstName'] != null) {
+      setState(() {
+        _welcomeMessage = "Willkommen, ${user['firstName']}";
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // START: EDITED SECTION
       appBar: AppBar(
-        title: const Text("Welcome to Abfahrt"),
+        title: Text(_welcomeMessage),
         backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: Colors.black,
@@ -31,7 +54,6 @@ class DashboardScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {
-              // Navigate to the Settings screen
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const SettingsScreen()),
@@ -40,41 +62,38 @@ class DashboardScreen extends StatelessWidget {
           ),
         ],
       ),
-      // END: EDITED SECTION
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              "Progress Overview",
+              "Fortschrittsübersicht",
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            const Text("Stay on track!"),
+            const Text("Bleib dran!"),
             const SizedBox(height: 12),
             Row(
               children: [
-                _buildProgressCard("Theory Completed", "75%", "+5%"),
-                _buildProgressCard("Driving Lessons", "10/20", "+1"),
-                _buildProgressCard("Streak", "3 Days", ""),
+                _buildProgressCard("Theorie abgeschlossen", "75%", "+5%"),
+                _buildProgressCard("Fahrstunden", "10/20", "+1"),
+                _buildProgressCard("Strähne", "3 Tage", ""),
               ],
             ),
             Align(
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: () {
-                  // Navigate to progress screen
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const PaymentScreen(),
+                      builder: (context) => ProgressScreen(),
                     ),
                   );
                 },
-                child: const Text("View Details ➤"),
+                child: const Text("Details anzeigen ➤"),
               ),
             ),
-
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -82,45 +101,7 @@ class DashboardScreen extends StatelessWidget {
                   MaterialPageRoute(builder: (context) => const QuizScreen()),
                 );
               },
-              child: const Text("Start Theory Quiz"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: Colors.black,
-                side: const BorderSide(color: Colors.black),
-                minimumSize: const Size.fromHeight(48),
-              ),
-            ),
-            const SizedBox(height: 8),
-
-            ElevatedButton(
-              onPressed: () {
-                // Navigate to calendar screen to book a lesson
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const CalendarScreen(),
-                  ),
-                );
-              },
-              child: const Text("Book Lesson"),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: Colors.black,
-                side: const BorderSide(color: Colors.black),
-                minimumSize: const Size.fromHeight(48),
-              ),
-            ),
-            const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const PaymentScreen(),
-                  ),
-                );
-              },
-              child: const Text("View Progress"),
+              child: const Text("Theorie-Quiz starten"),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
@@ -138,7 +119,7 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 );
               },
-              child: const Text("View Calendar"),
+              child: const Text("Fahrstunde buchen"),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
@@ -146,13 +127,48 @@ class DashboardScreen extends StatelessWidget {
                 minimumSize: const Size.fromHeight(48),
               ),
             ),
-
+            const SizedBox(height: 8),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ProgressScreen(),
+                  ),
+                );
+              },
+              child: const Text("Fortschritt anzeigen"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.black,
+                side: const BorderSide(color: Colors.black),
+                minimumSize: const Size.fromHeight(48),
+              ),
+            ),
+            const SizedBox(height: 8),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const CalendarScreen(),
+                  ),
+                );
+              },
+              child: const Text("Kalender anzeigen"),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: Colors.black,
+                side: const BorderSide(color: Colors.black),
+                minimumSize: const Size.fromHeight(48),
+              ),
+            ),
             const SizedBox(height: 24),
             const Text(
-              "Theory Learning Progress",
+              "Theorie-Lernfortschritt",
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            const Text("Completed"),
+            const Text("Abgeschlossen"),
             const SizedBox(height: 8),
             Container(
               height: 160,
@@ -175,7 +191,7 @@ class DashboardScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             const Text(
-              "Tip of the Day",
+              "Tipp des Tages",
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
@@ -190,11 +206,12 @@ class DashboardScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Stay Focused!",
+                    "Bleib konzentriert!",
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 4),
-                  Text("Take breaks while preparing for your theory exam"),
+                  Text(
+                      "Mach Pausen bei der Vorbereitung auf deine Theorieprüfung."),
                 ],
               ),
             ),
@@ -237,24 +254,24 @@ class DashboardScreen extends StatelessWidget {
           }
         },
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.school), label: "Theory"),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Startseite"),
+          BottomNavigationBarItem(icon: Icon(Icons.school), label: "Theorie"),
           BottomNavigationBarItem(
             icon: Icon(Icons.calendar_today),
-            label: "Calendar",
+            label: "Kalender",
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.bar_chart),
-            label: "Progress",
+            label: "Fortschritt",
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.payment), label: "Payments"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.payment), label: "Zahlungen"),
         ],
       ),
     );
   }
 }
 
-// Helper widget remains the same
 Widget _buildProgressCard(String title, String value, String change) {
   return Expanded(
     child: Card(

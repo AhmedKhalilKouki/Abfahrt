@@ -8,11 +8,13 @@ import 'calendar_screen.dart';
 import 'payment_screen.dart';
 
 class ProgressScreen extends StatelessWidget {
-  // Using a non-const constructor as the data is not constant.
   ProgressScreen({super.key});
 
-  // Data for the pie chart
-  final Map<String, double> dataMap = {"Completed": 15, "Remaining": 5};
+  // Data for the pie chart in German
+  final Map<String, double> dataMap = {
+    "Abgeschlossen": 15, // Completed
+    "Verbleibend": 5 // Remaining
+  };
 
   final List<Color> colorList = const [
     Colors.green,
@@ -23,7 +25,7 @@ class ProgressScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Progress Tracker'),
+        title: const Text('Fortschrittsanzeige'), // Progress Tracker
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -57,11 +59,11 @@ class ProgressScreen extends StatelessWidget {
 
             // Completed vs Remaining Topics Chart
             const Text(
-              'Completed vs Remaining Topics',
+              'Abgeschlossene vs. verbleibende Themen', // Completed vs Remaining Topics
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            const Text('Count', style: TextStyle(color: Colors.grey)),
+            const Text('Anzahl', style: TextStyle(color: Colors.grey)), // Count
             const SizedBox(height: 16),
             PieChart(
               dataMap: dataMap,
@@ -72,48 +74,48 @@ class ProgressScreen extends StatelessWidget {
               initialAngleInDegree: -90,
               chartType: ChartType.ring,
               ringStrokeWidth: 28,
-              centerText: "Topics",
+              centerText: "Themen", // Topics
               legendOptions: const LegendOptions(
-                showLegends: false, // Legends are manually handled below
+                showLegends: false,
               ),
               chartValuesOptions: const ChartValuesOptions(
-                showChartValues: false, // Hiding default values
+                showChartValues: false,
               ),
             ),
             const SizedBox(height: 24),
 
             // Weak Areas Section
             const Text(
-              'Weak Areas',
+              'Schwachstellen', // Weak Areas
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            const Text('Topics to Review'),
+            const Text('Zu wiederholende Themen'), // Topics to Review
             const SizedBox(height: 16),
             _buildWeakAreaItem(
               context,
               icon: Icons.traffic,
               iconColor: Colors.amber,
-              title: 'Traffic Signs',
-              subtitle: 'Weak Area',
-              status: 'Improvement Needed!',
+              title: 'Verkehrszeichen', // Traffic Signs
+              subtitle: 'Schwachstelle', // Weak Area
+              status: 'Verbesserung erforderlich!', // Improvement Needed!
               statusColor: Colors.orange,
             ),
             _buildWeakAreaItem(
               context,
               icon: Icons.rule,
               iconColor: Colors.red,
-              title: 'Rules',
-              subtitle: 'Weak Area',
-              status: 'Needs Attention!',
+              title: 'Regeln', // Rules
+              subtitle: 'Schwachstelle', // Weak Area
+              status: 'Benötigt Aufmerksamkeit!', // Needs Attention!
               statusColor: Colors.red,
             ),
             _buildWeakAreaItem(
               context,
               icon: Icons.shield,
               iconColor: Colors.green,
-              title: 'Safe Driving',
-              subtitle: 'Strong Area',
-              status: 'Well Done!',
+              title: 'Sicheres Fahren', // Safe Driving
+              subtitle: 'Stärkenbereich', // Strong Area
+              status: 'Gut gemacht!', // Well Done!
               statusColor: Colors.green,
             ),
             const SizedBox(height: 24),
@@ -134,7 +136,7 @@ class ProgressScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: const Text('Start Review'),
+                child: const Text('Wiederholung starten'), // Start Review
               ),
             ),
             const SizedBox(height: 12),
@@ -152,7 +154,8 @@ class ProgressScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: const Text('Review Problem Topics'),
+                child: const Text(
+                    'Problemthemen wiederholen'), // Review Problem Topics
               ),
             ),
           ],
@@ -169,44 +172,39 @@ class ProgressScreen extends StatelessWidget {
           switch (index) {
             case 0:
               Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const DashboardScreen(),
-                ),
-              );
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const DashboardScreen()));
               break;
             case 1:
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const QuizScreen()),
-              );
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) => const QuizScreen()));
               break;
             case 2:
               Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const CalendarScreen()),
-              );
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const CalendarScreen()));
               break;
             case 4:
               Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const PaymentScreen()),
-              );
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const PaymentScreen()));
               break;
           }
         },
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.school), label: "Theory"),
           BottomNavigationBarItem(
-            icon: Icon(Icons.calendar_today),
-            label: "Calendar",
-          ),
+              icon: Icon(Icons.home), label: "Startseite"), // Home
           BottomNavigationBarItem(
-            icon: Icon(Icons.show_chart),
-            label: "Progress",
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.payment), label: "Payments"),
+              icon: Icon(Icons.school), label: "Theorie"), // Theory
+          BottomNavigationBarItem(
+              icon: Icon(Icons.calendar_today), label: "Kalender"), // Calendar
+          BottomNavigationBarItem(
+              icon: Icon(Icons.bar_chart), label: "Fortschritt"), // Progress
+          BottomNavigationBarItem(
+              icon: Icon(Icons.payment), label: "Zahlungen"), // Payments
         ],
       ),
     );
@@ -225,12 +223,12 @@ class ProgressScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  'Learning Streak',
+                  'Lernsträhne', // Learning Streak
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 OutlinedButton(
                   onPressed: () {},
-                  child: const Text('Review Streak >'),
+                  child: const Text('Strähne ansehen >'), // Review Streak >
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: Colors.grey),
                     shape: RoundedRectangleBorder(
@@ -241,15 +239,17 @@ class ProgressScreen extends StatelessWidget {
               ],
             ),
             const Text(
-              '3-day learning streak',
+              '3-Tage-Lernsträhne', // 3-day learning streak
               style: TextStyle(color: Colors.grey),
             ),
             const SizedBox(height: 16),
             Row(
               children: [
-                _buildProgressIndicator('Completed Topics', '15'),
+                _buildProgressIndicator(
+                    'Abgeschlossene Themen', '15'), // Completed Topics
                 const SizedBox(width: 16),
-                _buildProgressIndicator('Remaining Topics', '5', change: '-2'),
+                _buildProgressIndicator('Verbleibende Themen', '5',
+                    change: '-2'), // Remaining Topics
               ],
             ),
           ],

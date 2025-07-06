@@ -7,7 +7,7 @@ class PasswordForgottenScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Forgot Password"),
+        title: const Text("Passwort vergessen"), // Forgot Password
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -15,7 +15,6 @@ class PasswordForgottenScreen extends StatelessWidget {
           },
         ),
       ),
-
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
@@ -26,7 +25,8 @@ class PasswordForgottenScreen extends StatelessWidget {
                 "Abfahrt",
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
-              const Text("Your journey to a new license begins here!"),
+              const Text(
+                  "Deine Reise zum neuen Führerschein beginnt hier!"), // Your journey...
               const SizedBox(height: 20),
               const Row(
                 children: [
@@ -36,32 +36,34 @@ class PasswordForgottenScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Reset Your Password",
+                        "Setze dein Passwort zurück", // Reset Your Password
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      Text("Please enter your email address"),
+                      Text(
+                          "Bitte gib deine E-Mail-Adresse ein"), // Please enter your email address
                     ],
                   ),
                 ],
               ),
               const SizedBox(height: 20),
-              const Text("Email Address"),
+              const Text("E-Mail-Adresse"), // Email Address
               const TextField(
                 decoration: InputDecoration(
-                  labelText: "Email Address",
-                  hintText: "Enter your Email",
+                  labelText: "E-Mail-Adresse", // Email Address
+                  hintText: "Gib deine E-Mail ein", // Enter your Email
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 5),
-              const Text("We will send you a link to reset your Password"),
+              const Text(
+                  "Wir senden dir einen Link zum Zurücksetzen deines Passworts."), // We will send you a link...
               const SizedBox(height: 20),
               Row(
                 children: [
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () {},
-                      child: const Text("Cancel"),
+                      child: const Text("Abbrechen"), // Cancel
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -71,27 +73,32 @@ class PasswordForgottenScreen extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.black,
                       ),
-                      child: const Text("Send Reset Link"),
+                      child: const Text(
+                          "Link zum Zurücksetzen senden"), // Send Reset Link
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 30),
               const Text(
-                "Need Help? ",
+                "Brauchst du Hilfe?", // Need Help?
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
-              const Text("Common Issues"),
+              const Text("Häufige Probleme"), // Common Issues
               const SizedBox(height: 10),
               ListTile(
                 leading: const Icon(Icons.help, color: Colors.red),
-                title: const Text("I didn't receive an email"),
-                subtitle: const Text("Check your spam folder"),
+                title: const Text(
+                    "Ich habe keine E-Mail erhalten"), // I didn't receive an email
+                subtitle: const Text(
+                    "Überprüfe deinen Spam-Ordner"), // Check your spam folder
               ),
               ListTile(
                 leading: const Icon(Icons.person, color: Colors.amber),
-                title: const Text("My email is incorrect"),
-                subtitle: const Text("Contact support"),
+                title: const Text(
+                    "Meine E-Mail-Adresse ist falsch"), // My email is incorrect
+                subtitle:
+                    const Text("Kontaktiere den Support"), // Contact support
               ),
             ],
           ),
@@ -99,8 +106,10 @@ class PasswordForgottenScreen extends StatelessWidget {
       ),
       bottomNavigationBar: BottomNavigationBar(
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.vpn_key), label: "Login"),
-          BottomNavigationBarItem(icon: Icon(Icons.phone), label: "Contact Us"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.vpn_key), label: "Anmelden"), // Login
+          BottomNavigationBarItem(
+              icon: Icon(Icons.phone), label: "Kontaktiere uns"), // Contact Us
         ],
       ),
     );

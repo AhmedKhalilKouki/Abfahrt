@@ -20,10 +20,10 @@ class LoginScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              const Text('Welcome to Abfahrt',
+              const Text('Willkommen bei Abfahrt',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
-              const Text('Your journey to a new license begins here!',
+              const Text('Deine Reise zum neuen Führerschein beginnt hier!',
                   style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 32),
               Row(
@@ -32,30 +32,32 @@ class LoginScreen extends StatelessWidget {
                   SizedBox(width: 16),
                   Expanded(
                     child: Text(
-                      'Welcome Back!...\nJoin our community of learners!',
+                      'Willkommen zurück!...\nWerde Teil unserer Lerngemeinschaft!',
                       style: TextStyle(fontSize: 16),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 32),
-              const Text("Email", style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text("E-Mail",
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               TextField(
                 controller: emailController,
                 decoration: const InputDecoration(
-                  hintText: 'Enter your email',
-                  helperText: "We'll never share your email.",
+                  hintText: 'Gib deine E-Mail-Adresse ein',
+                  helperText: "Wir werden deine E-Mail niemals teilen.",
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 16),
-              const Text("Password", style: TextStyle(fontWeight: FontWeight.bold)),
+              const Text("Passwort",
+                  style: TextStyle(fontWeight: FontWeight.bold)),
               TextField(
                 controller: passwordController,
                 obscureText: true,
                 decoration: const InputDecoration(
-                  hintText: 'Enter your password',
-                  helperText: "Make it secure!",
+                  hintText: 'Gib dein Passwort ein',
+                  helperText: "Mach es sicher!",
                   border: OutlineInputBorder(),
                 ),
               ),
@@ -63,7 +65,8 @@ class LoginScreen extends StatelessWidget {
               Row(
                 children: [
                   const Spacer(),
-                  ElevatedButton(
+                  // ** UPDATED BUTTON STYLE **
+                  OutlinedButton(
                     onPressed: () {
                       final email = emailController.text.trim();
                       final password = passwordController.text;
@@ -71,16 +74,19 @@ class LoginScreen extends StatelessWidget {
                       final success = UserRepository.login(email, password);
 
                       if (success) {
-                        Navigator.push(
+                        Navigator.pushAndRemoveUntil(
                           context,
-                          MaterialPageRoute(builder: (context) => const DashboardScreen()),
+                          MaterialPageRoute(
+                              builder: (context) => const DashboardScreen()),
+                          (Route<dynamic> route) => false,
                         );
                       } else {
                         showDialog(
                           context: context,
                           builder: (context) => AlertDialog(
-                            title: const Text("Login Failed"),
-                            content: const Text("Invalid email or password."),
+                            title: const Text("Anmeldung fehlgeschlagen"),
+                            content: const Text(
+                                "Ungültige E-Mail oder ungültiges Passwort."),
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(context),
@@ -91,13 +97,12 @@ class LoginScreen extends StatelessWidget {
                         );
                       }
                     },
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.black),
-                    child: const Text('Log In'),
+                    child: const Text('Anmelden'),
                   ),
                 ],
               ),
               const SizedBox(height: 24),
-              const Center(child: Text('Or')),
+              const Center(child: Text('Oder')),
               const SizedBox(height: 16),
               Row(
                 children: [
@@ -105,32 +110,33 @@ class LoginScreen extends StatelessWidget {
                     child: OutlinedButton.icon(
                       onPressed: () {},
                       icon: const Icon(Icons.apple),
-                      label: const Text('Apple Account'),
+                      label: const Text('Apple-Konto'),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () {},
-                      icon: const Icon(Icons.g_mobiledata),
-                      label: const Text('Google Account'),
+                      icon: const Icon(Icons.g_mobiledata_outlined),
+                      label: const Text('Google-Konto'),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const RegisterScreen()),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(),
+              // ** UPDATED BUTTON STYLE **
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const RegisterScreen()),
+                    );
+                  },
+                  child: const Text('Zur Registrierung wechseln'),
                 ),
-                child: const Center(child: Text('Switch to Register')),
               ),
               const SizedBox(height: 32),
               Center(
@@ -142,7 +148,7 @@ class LoginScreen extends StatelessWidget {
                     );
                   },
                   icon: const Icon(Icons.phone),
-                  label: const Text('Contact Us'),
+                  label: const Text('Kontaktiere uns'),
                 ),
               ),
             ],

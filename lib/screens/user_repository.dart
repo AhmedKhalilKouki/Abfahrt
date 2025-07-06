@@ -1,26 +1,22 @@
 class UserRepository {
-  // A simple in-memory map to store user data.
-  static final Map<String, Map<String, String>> _users = {};
+  static final Map<String, Map<String, String?>> _users = {};
   static String? _currentUserEmail;
 
-  // New getter to retrieve the currently logged-in user's data.
-  static Map<String, String>? get lastLoggedInUser {
+  static Map<String, String?>? get lastLoggedInUser {
     if (_currentUserEmail == null) {
       return null;
     }
     return _users[_currentUserEmail!];
   }
 
-  /// Logs a user in and sets them as the current user.
   static bool login(String email, String password) {
     if (_users.containsKey(email) && _users[email]!['password'] == password) {
-      _currentUserEmail = email; // Set the current user on login
+      _currentUserEmail = email;
       return true;
     }
     return false;
   }
 
-  /// Registers a new user with their personal details.
   static void register({
     required String email,
     required String password,
@@ -35,7 +31,6 @@ class UserRepository {
       print("User with this email already exists.");
       return;
     }
-
     _users[email] = {
       'password': password,
       'firstName': firstName,
@@ -43,13 +38,24 @@ class UserRepository {
       'dob': dob,
       'address': address,
       'phone': phone,
-      'licenseClass': licenseClass ?? 'Not Specified',
-      'email': email, // Also store the email in the user map
+      'licenseClass': licenseClass ?? 'Nicht angegeben',
+      'email': email,
+      'profileImagePath': null,
     };
-    print("User registered successfully: ${_users[email]}");
+
+    // ** THE FIX IS HERE **
+    // After registering, automatically log the user in by setting the current user email.
+    _currentUserEmail = email;
+
+    print("User registered and logged in successfully: ${_users[email]}");
   }
 
-  /// Logs the current user out.
+  static void updateProfileImagePath(String path) {
+    if (_currentUserEmail != null && _users.containsKey(_currentUserEmail)) {
+      _users[_currentUserEmail!]!['profileImagePath'] = path;
+    }
+  }
+
   static void logout() {
     _currentUserEmail = null;
   }

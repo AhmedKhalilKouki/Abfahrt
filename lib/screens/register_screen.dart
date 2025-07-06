@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'login_screen.dart';
 import 'user_repository.dart';
 import 'dashboard_screen.dart';
+import 'fee_repository.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -19,18 +21,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController addressController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
   String? _selectedLicenseClass;
+
   final List<String> licenseClasses = [
-    'Class A (Motorcycle)',
-    'Class B (Car)',
-    'Class C (Truck)',
-    'Class D (Bus)',
+    'Klasse A (Motorrad)',
+    'Klasse B (Auto)',
+    'Klasse C (LKW)',
+    'Klasse D (Bus)',
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Register"),
+        title: const Text("Registrieren"),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
@@ -45,84 +48,84 @@ class _RegisterScreenState extends State<RegisterScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Create Your Account',
+                'Erstelle dein Konto',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               const Text(
-                'Fill in the details below to get started.',
+                'Fülle die folgenden Felder aus, um loszulegen.',
                 style: TextStyle(color: Colors.grey),
               ),
               const SizedBox(height: 32),
               const Text(
-                "First Name",
+                "Vorname",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextField(
                 controller: firstNameController,
                 decoration: const InputDecoration(
-                  hintText: 'Enter your first name',
+                  hintText: 'Gib deinen Vornamen ein',
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 16),
               const Text(
-                "Last Name",
+                "Nachname",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextField(
                 controller: lastNameController,
                 decoration: const InputDecoration(
-                  hintText: 'Enter your last name',
+                  hintText: 'Gib deinen Nachnamen ein',
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 16),
               const Text(
-                "Date of Birth",
+                "Geburtsdatum",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextField(
                 controller: dobController,
                 decoration: const InputDecoration(
-                  hintText: 'DD/MM/YYYY',
+                  hintText: 'TT/MM/JJJJ',
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.datetime,
               ),
               const SizedBox(height: 16),
               const Text(
-                "Address",
+                "Adresse",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextField(
                 controller: addressController,
                 decoration: const InputDecoration(
-                  hintText: 'Enter your address',
+                  hintText: 'Gib deine Adresse ein',
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 16),
               const Text(
-                "Phone Number",
+                "Telefonnummer",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextField(
                 controller: phoneController,
                 decoration: const InputDecoration(
-                  hintText: 'Enter your phone number',
+                  hintText: 'Gib deine Telefonnummer ein',
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.phone,
               ),
               const SizedBox(height: 16),
               const Text(
-                "Desired Driving License Class",
+                "Gewünschte Führerscheinklasse",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               DropdownButtonFormField<String>(
                 value: _selectedLicenseClass,
-                hint: const Text('Select License Class'),
+                hint: const Text('Führerscheinklasse auswählen'),
                 items: licenseClasses.map((String value) {
                   return DropdownMenuItem<String>(
                     value: value,
@@ -138,74 +141,80 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 16),
               const Text(
-                "Email",
+                "E-Mail",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextField(
                 controller: emailController,
                 decoration: const InputDecoration(
-                  hintText: 'Enter your email',
+                  hintText: 'Gib deine E-Mail-Adresse ein',
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 16),
               const Text(
-                "Password",
+                "Passwort",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               TextField(
                 controller: passwordController,
                 obscureText: true,
                 decoration: const InputDecoration(
-                  hintText: 'Enter your password',
+                  hintText: 'Gib dein Passwort ein',
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: () {
-                  // ** FIX IS HERE **
-                  // Call the register function with named parameters
-                  UserRepository.register(
-                    email: emailController.text.trim(),
-                    password: passwordController.text,
-                    firstName: firstNameController.text.trim(),
-                    lastName: lastNameController.text.trim(),
-                    dob: dobController.text.trim(),
-                    address: addressController.text.trim(),
-                    phone: phoneController.text.trim(),
-                    licenseClass: _selectedLicenseClass,
-                  );
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    // Register the user
+                    UserRepository.register(
+                      email: emailController.text.trim(),
+                      password: passwordController.text,
+                      firstName: firstNameController.text.trim(),
+                      lastName: lastNameController.text.trim(),
+                      dob: dobController.text.trim(),
+                      address: addressController.text.trim(),
+                      phone: phoneController.text.trim(),
+                      licenseClass: _selectedLicenseClass,
+                    );
 
-                  // Navigate to the dashboard after registration
-                  Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const DashboardScreen(),
-                    ),
-                    (Route<dynamic> route) => false,
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
-                  minimumSize: const Size.fromHeight(48),
+                    // Automatically add the registration fee
+                    FeeRepository.addFee(
+                      title:
+                          'Grundbetrag - ${DateFormat('MMM yyyy', 'de_DE').format(DateTime.now())}',
+                      category: 'Grundbetrag',
+                      date: DateTime.now(),
+                    );
+
+                    // Navigate to the dashboard
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const DashboardScreen(),
+                      ),
+                      (Route<dynamic> route) => false,
+                    );
+                  },
+                  child: const Text('Registrieren'),
                 ),
-                child: const Text('Register'),
               ),
               const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const LoginScreen(),
-                    ),
-                  );
-                },
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoginScreen(),
+                      ),
+                    );
+                  },
+                  child: const Text('Zum Anmelden wechseln'),
                 ),
-                child: const Text('Switch to Login'),
               ),
             ],
           ),
