@@ -81,7 +81,8 @@ class _QuizScreenState extends State<QuizScreen> {
         context: context,
         builder: (_) => AlertDialog(
           title: const Text('Quiz beendet'),
-          content: Text('Du hast $score von ${questions.length} richtig beantwortet.'),
+          content:
+          Text('Du hast $score von ${questions.length} richtig beantwortet.'),
           actions: [
             TextButton(
               onPressed: () {
@@ -108,7 +109,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Theorie Quiz')),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,7 +129,8 @@ class _QuizScreenState extends State<QuizScreen> {
             const SizedBox(height: 16),
             Text(
               question.questionText,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style:
+              const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 24),
             ...List.generate(question.answers.length, (index) {
@@ -137,8 +139,11 @@ class _QuizScreenState extends State<QuizScreen> {
 
               Color? color;
               if (answered) {
-                if (isCorrect) color = Colors.green;
-                else if (isSelected) color = Colors.red;
+                if (isCorrect) {
+                  color = Colors.green;
+                } else if (isSelected) {
+                  color = Colors.red;
+                }
               }
 
               return Container(
@@ -153,7 +158,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 ),
               );
             }),
-            const Spacer(),
+            const SizedBox(height: 24),
             if (answered)
               Align(
                 alignment: Alignment.bottomRight,
