@@ -100,9 +100,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: Colors.black,
-                side: const BorderSide(color: Colors.black),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Colors.white,
+                side: BorderSide(color: Theme.of(context).colorScheme.primary),
                 minimumSize: const Size.fromHeight(48),
               ),
               child: const Text("Theorie-Quiz starten"),
@@ -122,9 +122,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: Colors.black,
-                side: const BorderSide(color: Colors.black),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Colors.white,
+                side: BorderSide(color: Theme.of(context).colorScheme.primary),
                 minimumSize: const Size.fromHeight(48),
               ),
               child: const Text("Fahrstunde buchen"),
@@ -140,9 +140,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: Colors.black,
-                side: const BorderSide(color: Colors.black),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Colors.white,
+                side: BorderSide(color: Theme.of(context).colorScheme.primary),
                 minimumSize: const Size.fromHeight(48),
               ),
               child: const Text("Fortschritt anzeigen"),
@@ -158,9 +158,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: Colors.black,
-                side: const BorderSide(color: Colors.black),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Colors.white,
+                side: BorderSide(color: Theme.of(context).colorScheme.primary),
                 minimumSize: const Size.fromHeight(48),
               ),
               child: const Text("Kalender anzeigen"),

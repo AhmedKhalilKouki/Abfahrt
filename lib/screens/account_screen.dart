@@ -10,10 +10,12 @@ class AccountScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Konto Details'), // Account Details
+        title: const Text('Konto'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
         ),
       ),
       body: ListView(
@@ -35,7 +37,7 @@ class AccountScreen extends StatelessWidget {
             icon: const Icon(Icons.edit),
             label: const Text('Daten bearbeiten'), // Edit Details
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
+              backgroundColor: Theme.of(context).colorScheme.primary,
               foregroundColor: Colors.white,
             ),
           ),

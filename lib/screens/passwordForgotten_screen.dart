@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dashboard_screen.dart';
 
 class PasswordForgottenScreen extends StatelessWidget {
   const PasswordForgottenScreen({super.key});
@@ -11,7 +12,10 @@ class PasswordForgottenScreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (context) => const DashboardScreen()),
+              (route) => false,
+            );
           },
         ),
       ),
@@ -28,13 +32,14 @@ class PasswordForgottenScreen extends StatelessWidget {
               const Text(
                   "Deine Reise zum neuen Führerschein beginnt hier!"), // Your journey...
               const SizedBox(height: 20),
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.drive_eta, size: 40, color: Colors.blue),
-                  SizedBox(width: 10),
+                  Icon(Icons.drive_eta,
+                      size: 40, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                    children: const [
                       Text(
                         "Setze dein Passwort zurück", // Reset Your Password
                         style: TextStyle(fontWeight: FontWeight.bold),
@@ -47,8 +52,8 @@ class PasswordForgottenScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               const Text("E-Mail-Adresse"), // Email Address
-              const TextField(
-                decoration: InputDecoration(
+              TextField(
+                decoration: const InputDecoration(
                   labelText: "E-Mail-Adresse", // Email Address
                   hintText: "Gib deine E-Mail ein", // Enter your Email
                   border: OutlineInputBorder(),
@@ -71,7 +76,7 @@ class PasswordForgottenScreen extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
+                        backgroundColor: Theme.of(context).colorScheme.primary,
                       ),
                       child: const Text(
                           "Link zum Zurücksetzen senden"), // Send Reset Link
@@ -87,14 +92,16 @@ class PasswordForgottenScreen extends StatelessWidget {
               const Text("Häufige Probleme"), // Common Issues
               const SizedBox(height: 10),
               ListTile(
-                leading: const Icon(Icons.help, color: Colors.red),
+                leading: Icon(Icons.help,
+                    color: Theme.of(context).colorScheme.primary),
                 title: const Text(
                     "Ich habe keine E-Mail erhalten"), // I didn't receive an email
                 subtitle: const Text(
                     "Überprüfe deinen Spam-Ordner"), // Check your spam folder
               ),
               ListTile(
-                leading: const Icon(Icons.person, color: Colors.amber),
+                leading: Icon(Icons.person,
+                    color: Theme.of(context).colorScheme.primary),
                 title: const Text(
                     "Meine E-Mail-Adresse ist falsch"), // My email is incorrect
                 subtitle:

@@ -11,6 +11,7 @@ import 'help_widget.dart';
 import 'account_screen.dart';
 import 'notifications_screen.dart';
 import 'privacy_security_screen.dart';
+import 'dashboard_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -69,7 +70,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: const Text('Einstellungen'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (context) => const DashboardScreen()),
+              (route) => false,
+            );
+          },
         ),
       ),
       body: ListView(
@@ -81,7 +87,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onTap: _pickImage,
                 child: CircleAvatar(
                   radius: 40,
-                  backgroundColor: Colors.grey.shade300,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
                   backgroundImage:
                       _profileImage != null ? FileImage(_profileImage!) : null,
                   child: _profileImage == null

@@ -18,7 +18,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         title: const Text('Benachrichtigungen'), // Notifications
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
         ),
       ),
       body: ListView(

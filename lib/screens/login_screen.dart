@@ -4,14 +4,33 @@ import 'dashboard_screen.dart';
 import 'user_repository.dart';
 import 'contact_support_widget.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final TextEditingController emailController = TextEditingController();
-    final TextEditingController passwordController = TextEditingController();
+  State<LoginScreen> createState() => _LoginScreenState();
+}
 
+class _LoginScreenState extends State<LoginScreen> {
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
+
+  @override
+  void initState() {
+    super.initState();
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -23,15 +42,17 @@ class LoginScreen extends StatelessWidget {
               const Text('Willkommen bei Abfahrt',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
-              const Text('Deine Reise zum neuen Führerschein beginnt hier!',
-                  style: TextStyle(color: Colors.grey)),
+              Text(
+                'Deine Reise zum neuen Führerschein beginnt hier!',
+                style: TextStyle(color: Theme.of(context).colorScheme.primary),
+              ),
               const SizedBox(height: 32),
               Row(
-                children:  [
-                Image.asset(
-                  'assets/images/logo_abfahrt.png',
-                  height: 48,
-                ),
+                children: [
+                  Image.asset(
+                    'assets/images/logo_abfahrt.png',
+                    height: 48,
+                  ),
                   const SizedBox(width: 16),
                   const Expanded(
                     child: Text(
@@ -68,14 +89,11 @@ class LoginScreen extends StatelessWidget {
               Row(
                 children: [
                   const Spacer(),
-                  // ** UPDATED BUTTON STYLE **
                   OutlinedButton(
                     onPressed: () {
                       final email = emailController.text.trim();
                       final password = passwordController.text;
-
                       final success = UserRepository.login(email, password);
-
                       if (success) {
                         Navigator.pushAndRemoveUntil(
                           context,
@@ -127,7 +145,6 @@ class LoginScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              // ** UPDATED BUTTON STYLE **
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(

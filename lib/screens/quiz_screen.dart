@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
+import 'dashboard_screen.dart';
 
 // Frage-Klasse mit Bild
 class Question {
@@ -47,8 +48,8 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   Future<void> loadQuestions() async {
-    final String jsonString =
-    await DefaultAssetBundle.of(context).loadString('assets/questions.json');
+    final String jsonString = await DefaultAssetBundle.of(context)
+        .loadString('assets/questions.json');
     final List<dynamic> jsonData = jsonDecode(jsonString);
 
     setState(() {
@@ -81,13 +82,16 @@ class _QuizScreenState extends State<QuizScreen> {
         context: context,
         builder: (_) => AlertDialog(
           title: const Text('Quiz beendet'),
-          content:
-          Text('Du hast $score von ${questions.length} richtig beantwortet.'),
+          content: Text(
+              'Du hast $score von ${questions.length} richtig beantwortet.'),
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.pop(context);
-                Navigator.pop(context);
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(
+                      builder: (context) => const DashboardScreen()),
+                  (route) => false,
+                );
               },
               child: const Text('OK'),
             )
@@ -108,7 +112,18 @@ class _QuizScreenState extends State<QuizScreen> {
     final question = questions[currentQuestion];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Theorie Quiz')),
+      appBar: AppBar(
+        title: const Text('Theorie Quiz'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (context) => const DashboardScreen()),
+              (route) => false,
+            );
+          },
+        ),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -129,8 +144,10 @@ class _QuizScreenState extends State<QuizScreen> {
             const SizedBox(height: 16),
             Text(
               question.questionText,
-              style:
-              const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black),
             ),
             const SizedBox(height: 24),
             ...List.generate(question.answers.length, (index) {
@@ -151,10 +168,14 @@ class _QuizScreenState extends State<QuizScreen> {
                 child: ElevatedButton(
                   onPressed: () => checkAnswer(index),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: color ?? Colors.blue,
+                    backgroundColor:
+                        color ?? Theme.of(context).colorScheme.primary,
                     minimumSize: const Size.fromHeight(48),
                   ),
-                  child: Text(question.answers[index]),
+                  child: Text(
+                    question.answers[index],
+                    style: const TextStyle(color: Colors.white),
+                  ),
                 ),
               );
             }),

@@ -11,7 +11,9 @@ class PrivacySecurityScreen extends StatelessWidget {
         title: const Text('Datenschutz & Sicherheit'), // Privacy & Security
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
         ),
       ),
       body: ListView(
@@ -52,8 +54,8 @@ class PrivacySecurityScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.delete_forever),
             title: const Text('Konto löschen'), // Delete Account
-            textColor: Colors.red,
-            iconColor: Colors.red,
+            textColor: Theme.of(context).colorScheme.primary,
+            iconColor: Theme.of(context).colorScheme.primary,
             onTap: () {
               // TODO: Implement account deletion flow
             },
