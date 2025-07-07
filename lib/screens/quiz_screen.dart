@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
 
-// Question-Klasse mit Bild
+// Frage-Klasse mit Bild
 class Question {
   final String questionText;
   final List<String> answers;
   final int correctIndex;
-  final String? imagePath; // Optionales Bild
+  final String? imagePath;
 
   Question({
     required this.questionText,
@@ -86,7 +86,7 @@ class _QuizScreenState extends State<QuizScreen> {
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
-                Navigator.pop(context); // Zurück zum Dashboard
+                Navigator.pop(context);
               },
               child: const Text('OK'),
             )

@@ -42,5 +42,38 @@
       "Geradeaus fahren mit Vorrang"
     ],
     "correctIndex": 1
-  }
+  },
+
+    {
+      "question": "Was ist die zulässige Höchstgeschwindigkeit innerorts?",
+      "answers": ["30 km/h", "50 km/h", "70 km/h", "90 km/h"],
+      "correctIndex": 1,
+      "image": "assets/images/innerort.jpg"
+    },
+    {
+      "question": "Wie musst du dich bei diesem Schild verhalten?",
+      "answers": ["Ohne Halt weiterfahren", " Vorfahrt gewähren", "Langsam rollen", "Rechts abbiegen"],
+      "correctIndex": 1,
+      "image": "assets/images/Vorfahrt_gefwähren.png"
+    },
+    {
+      "question": "Wer hat Vorfahrt bei rechts vor links?",
+      "answers": ["Der von links kommt", "Ich<rotes Auto>", "Niemand"],
+      "correctIndex": 1,
+      "image": "assets/images/rotes_auto.jpg"
+    },
+    {
+      "question": "Was bedeutet grünes Licht an der Ampel?",
+      "answers": ["Anhalten", "Achtung", "Losfahren", "Langsam fahren"],
+      "correctIndex": 2,
+      "image": "assets/images/grünes_licht.jpg"
+    },
+    {
+      "question": "Welcher Abstand ist auf der Autobahn mindestens einzuhalten?",
+      "answers": ["1 Sekunde", "2 Sekunden", "3 Sekunden", "5 Sekunden"],
+      "correctIndex": 1,
+      "image": "assets/images/abstand.gif"
+    }
+
+
 ]
