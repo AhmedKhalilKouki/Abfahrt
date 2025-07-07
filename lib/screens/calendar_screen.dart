@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
-import 'package:intl/intl.dart'; // For date formatting
+import 'package:intl/intl.dart';
 
-// Import all the screens needed for navigation
 import 'dashboard_screen.dart';
 import 'payment_screen.dart';
 import 'quiz_screen.dart';
 import 'progress_screen.dart';
 import 'settings_screen.dart';
-import 'fee_repository.dart'; // ** IMPORT THE NEW REPOSITORY **
+import 'fee_repository.dart';
 
 class Appointment {
   String title;
@@ -33,7 +32,11 @@ int getHashCode(DateTime key) {
 }
 
 class CalendarScreen extends StatefulWidget {
-  const CalendarScreen({Key? key}) : super(key: key);
+  // ** ADD PARAMETER TO TRIGGER DIALOG ON LOAD **
+  final bool openDialogOnLoad;
+
+  const CalendarScreen({Key? key, this.openDialogOnLoad = false})
+      : super(key: key);
 
   @override
   State<CalendarScreen> createState() => _CalendarScreenState();
@@ -49,7 +52,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       LinkedHashMap<DateTime, List<Appointment>>(
     equals: isSameDay,
     hashCode: getHashCode,
-  )..addAll({}); // Start with an empty map
+  )..addAll({});
 
   @override
   void initState() {
@@ -58,6 +61,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
     _selectedAppointments = ValueNotifier(
       _getAppointmentsForDay(_selectedDay!),
     );
+
+    // ** CHECK IF DIALOG SHOULD BE OPENED **
+    if (widget.openDialogOnLoad) {
+      // Use addPostFrameCallback to show the dialog after the first frame has been built.
+      // This is a safe way to show dialogs from initState.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _showAppointmentDialog();
+      });
+    }
   }
 
   @override
@@ -197,10 +209,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         .putIfAbsent(_selectedDay!, () => [])
                         .add(newAppointment);
 
-                    // ** ADD THE FEE TO THE REPOSITORY **
                     FeeRepository.addFee(
                       title:
-                          '$selectedType - ${DateFormat('MMM', 'de_DE').format(_selectedDay!)}',
+                          '$selectedType - ${DateFormat('dd.MM.yyyy').format(_selectedDay!)}',
                       category: selectedType,
                       date: _selectedDay!,
                     );

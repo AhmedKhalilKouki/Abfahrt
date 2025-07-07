@@ -14,7 +14,6 @@ final Map<String, double> dataMap = {
   "Unbeantwortet": 10,
 };
 
-// ** CONVERT TO STATEFULWIDGET **
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -31,7 +30,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _loadUserData();
   }
 
-  // ** FETCH USER DATA WHEN SCREEN LOADS **
   void _loadUserData() {
     final user = UserRepository.lastLoggedInUser;
     if (user != null && user['firstName'] != null) {
@@ -101,31 +99,35 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   MaterialPageRoute(builder: (context) => const QuizScreen()),
                 );
               },
-              child: const Text("Theorie-Quiz starten"),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
                 side: const BorderSide(color: Colors.black),
                 minimumSize: const Size.fromHeight(48),
               ),
+              child: const Text("Theorie-Quiz starten"),
             ),
             const SizedBox(height: 8),
+
+            // ** THE FIX IS HERE **
             ElevatedButton(
               onPressed: () {
+                // Navigate to the Calendar screen and tell it to open the dialog
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const CalendarScreen(),
+                    builder: (context) =>
+                        const CalendarScreen(openDialogOnLoad: true),
                   ),
                 );
               },
-              child: const Text("Fahrstunde buchen"),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
                 side: const BorderSide(color: Colors.black),
                 minimumSize: const Size.fromHeight(48),
               ),
+              child: const Text("Fahrstunde buchen"),
             ),
             const SizedBox(height: 8),
             ElevatedButton(
@@ -137,13 +139,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 );
               },
-              child: const Text("Fortschritt anzeigen"),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
                 side: const BorderSide(color: Colors.black),
                 minimumSize: const Size.fromHeight(48),
               ),
+              child: const Text("Fortschritt anzeigen"),
             ),
             const SizedBox(height: 8),
             ElevatedButton(
@@ -155,13 +157,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 );
               },
-              child: const Text("Kalender anzeigen"),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
                 side: const BorderSide(color: Colors.black),
                 minimumSize: const Size.fromHeight(48),
               ),
+              child: const Text("Kalender anzeigen"),
             ),
             const SizedBox(height: 24),
             const Text(
@@ -183,9 +185,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 chartRadius: 120,
                 chartType: ChartType.disc,
                 chartValuesOptions: const ChartValuesOptions(
-                  showChartValues: true,
                   showChartValuesInPercentage: true,
-                  showChartValueBackground: false,
                 ),
               ),
             ),
@@ -228,28 +228,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
           switch (index) {
             case 1:
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const QuizScreen()),
-              );
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) => const QuizScreen()));
               break;
             case 2:
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const CalendarScreen()),
-              );
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const CalendarScreen()));
               break;
             case 3:
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => ProgressScreen()),
-              );
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (context) => ProgressScreen()));
               break;
             case 4:
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const PaymentScreen()),
-              );
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const PaymentScreen()));
               break;
           }
         },
@@ -257,13 +253,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Startseite"),
           BottomNavigationBarItem(icon: Icon(Icons.school), label: "Theorie"),
           BottomNavigationBarItem(
-            icon: Icon(Icons.calendar_today),
-            label: "Kalender",
-          ),
+              icon: Icon(Icons.calendar_today), label: "Kalender"),
           BottomNavigationBarItem(
-            icon: Icon(Icons.bar_chart),
-            label: "Fortschritt",
-          ),
+              icon: Icon(Icons.bar_chart), label: "Fortschritt"),
           BottomNavigationBarItem(
               icon: Icon(Icons.payment), label: "Zahlungen"),
         ],
