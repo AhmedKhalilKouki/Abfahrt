@@ -27,10 +27,13 @@ class LoginScreen extends StatelessWidget {
                   style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 32),
               Row(
-                children: const [
-                  Icon(Icons.directions_car, size: 48, color: Colors.blue),
-                  SizedBox(width: 16),
-                  Expanded(
+                children:  [
+                Image.asset(
+                  'assets/images/logo_abfahrt.png',
+                  height: 48,
+                ),
+                  const SizedBox(width: 16),
+                  const Expanded(
                     child: Text(
                       'Willkommen zurück!...\nWerde Teil unserer Lerngemeinschaft!',
                       style: TextStyle(fontSize: 16),
