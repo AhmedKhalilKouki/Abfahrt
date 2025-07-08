@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:intl/intl.dart';
 
 import 'dashboard_screen.dart';
@@ -23,18 +25,32 @@ class Appointment {
     required this.time,
   });
 
+  Map<String, dynamic> toJson() => {
+    'title': title,
+    'type': type,
+    'comment': comment,
+    'hour': time.hour,
+    'minute': time.minute,
+  };
+
+  factory Appointment.fromJson(Map<String, dynamic> json) {
+    return Appointment(
+      title: json['title'],
+      type: json['type'],
+      comment: json['comment'],
+      time: TimeOfDay(hour: json['hour'], minute: json['minute']),
+    );
+  }
+
   @override
   String toString() => title;
 }
 
-int getHashCode(DateTime key) {
-  return key.day * 1000000 + key.month * 10000 + key.year;
-}
+int getHashCode(DateTime key) =>
+    key.day * 1000000 + key.month * 10000 + key.year;
 
 class CalendarScreen extends StatefulWidget {
-  // ** ADD PARAMETER TO TRIGGER DIALOG ON LOAD **
   final bool openDialogOnLoad;
-
   const CalendarScreen({Key? key, this.openDialogOnLoad = false})
       : super(key: key);
 
@@ -49,7 +65,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   DateTime? _selectedDay;
 
   late final LinkedHashMap<DateTime, List<Appointment>> _appointments =
-      LinkedHashMap<DateTime, List<Appointment>>(
+  LinkedHashMap<DateTime, List<Appointment>>(
     equals: isSameDay,
     hashCode: getHashCode,
   )..addAll({});
@@ -61,11 +77,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
     _selectedAppointments = ValueNotifier(
       _getAppointmentsForDay(_selectedDay!),
     );
+    _loadAppointments();
 
-    // ** CHECK IF DIALOG SHOULD BE OPENED **
     if (widget.openDialogOnLoad) {
-      // Use addPostFrameCallback to show the dialog after the first frame has been built.
-      // This is a safe way to show dialogs from initState.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _showAppointmentDialog();
       });
@@ -98,11 +112,43 @@ class _CalendarScreenState extends State<CalendarScreen> {
     }
   }
 
+  Future<void> _saveAppointments() async {
+    final prefs = await SharedPreferences.getInstance();
+    final Map<String, dynamic> data = {};
+
+    _appointments.forEach((date, appointments) {
+      data[date.toIso8601String()] =
+          appointments.map((a) => a.toJson()).toList();
+    });
+
+    await prefs.setString('appointments', jsonEncode(data));
+  }
+
+  Future<void> _loadAppointments() async {
+    final prefs = await SharedPreferences.getInstance();
+    final String? jsonString = prefs.getString('appointments');
+
+    if (jsonString == null) return;
+
+    final Map<String, dynamic> data = jsonDecode(jsonString);
+    data.forEach((key, value) {
+      final DateTime date = DateTime.parse(key);
+      final List list = value as List;
+      final List<Appointment> appointments =
+      list.map((item) => Appointment.fromJson(item)).toList();
+      _appointments[date] = appointments;
+    });
+
+    if (_selectedDay != null) {
+      _selectedAppointments.value = _getAppointmentsForDay(_selectedDay!);
+    }
+  }
+
   void _showAppointmentDialog({Appointment? appointment}) {
     final TextEditingController titleController =
-        TextEditingController(text: appointment?.title);
+    TextEditingController(text: appointment?.title);
     final TextEditingController commentController =
-        TextEditingController(text: appointment?.comment);
+    TextEditingController(text: appointment?.comment);
     String selectedType = appointment?.type ?? 'Fahrstunde';
     TimeOfDay selectedTime = appointment?.time ?? TimeOfDay.now();
 
@@ -123,24 +169,18 @@ class _CalendarScreenState extends State<CalendarScreen> {
             appointment == null ? 'Termin buchen' : 'Termin bearbeiten',
           ),
           content: StatefulBuilder(
-            builder: (BuildContext context, StateSetter setState) {
+            builder: (context, setState) {
               return SingleChildScrollView(
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     DropdownButtonFormField<String>(
                       value: selectedType,
-                      decoration: const InputDecoration(
-                        labelText: 'Terminart',
-                      ),
+                      decoration: const InputDecoration(labelText: 'Terminart'),
                       items: appointmentTypes
-                          .map(
-                            (type) => DropdownMenuItem(
-                              value: type,
-                              child: Text(type),
-                            ),
-                          )
+                          .map((type) => DropdownMenuItem(
+                        value: type,
+                        child: Text(type),
+                      ))
                           .toList(),
                       onChanged: (value) {
                         if (value != null) {
@@ -167,7 +207,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           context: context,
                           initialTime: selectedTime,
                         );
-                        if (picked != null && picked != selectedTime) {
+                        if (picked != null) {
                           setState(() {
                             selectedTime = picked;
                           });
@@ -189,7 +229,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.of(context).pop(),
+              onPressed: () => Navigator.pop(context),
               child: const Text('Abbrechen'),
             ),
             ElevatedButton(
@@ -208,24 +248,23 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     _appointments
                         .putIfAbsent(_selectedDay!, () => [])
                         .add(newAppointment);
-
                     FeeRepository.addFee(
                       title:
-                          '$selectedType - ${DateFormat('dd.MM.yyyy').format(_selectedDay!)}',
+                      '$selectedType - ${DateFormat('dd.MM.yyyy').format(_selectedDay!)}',
                       category: selectedType,
                       date: _selectedDay!,
                     );
                   } else {
-                    final dayAppointments = _appointments[_selectedDay!]!;
-                    final index = dayAppointments.indexOf(appointment);
-                    dayAppointments[index] = newAppointment;
+                    final index = _appointments[_selectedDay!]!
+                        .indexOf(appointment);
+                    _appointments[_selectedDay!]![index] = newAppointment;
                   }
                 });
 
-                _selectedAppointments.value = _getAppointmentsForDay(
-                  _selectedDay!,
-                );
-                Navigator.of(context).pop();
+                _selectedAppointments.value =
+                    _getAppointmentsForDay(_selectedDay!);
+                _saveAppointments(); // ✅ speichern
+                Navigator.pop(context);
               },
               child: const Text('Speichern'),
             ),
@@ -245,7 +284,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           onPressed: () {
             Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute(builder: (context) => const DashboardScreen()),
-              (route) => false,
+                  (route) => false,
             );
           },
         ),
@@ -279,19 +318,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
             startingDayOfWeek: StartingDayOfWeek.monday,
             onDaySelected: _onDaySelected,
             onFormatChanged: (format) {
-              if (_calendarFormat != format) {
-                setState(() {
-                  _calendarFormat = format;
-                });
-              }
+              setState(() {
+                _calendarFormat = format;
+              });
             },
             onPageChanged: (focusedDay) {
               _focusedDay = focusedDay;
             },
-            headerStyle: const HeaderStyle(
-              titleCentered: true,
-              formatButtonVisible: true,
-            ),
+            headerStyle:
+            const HeaderStyle(titleCentered: true, formatButtonVisible: true),
             calendarStyle: CalendarStyle(
               markerDecoration: const BoxDecoration(
                 color: Colors.redAccent,
@@ -323,9 +358,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     final appointment = value[index];
                     return Container(
                       margin: const EdgeInsets.symmetric(
-                        horizontal: 12.0,
-                        vertical: 4.0,
-                      ),
+                          horizontal: 12.0, vertical: 4.0),
                       decoration: BoxDecoration(
                         border: Border.all(),
                         borderRadius: BorderRadius.circular(12.0),
@@ -353,7 +386,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           children: [
                             IconButton(
                               icon: Icon(Icons.edit,
-                                  color: Theme.of(context).colorScheme.primary),
+                                  color:
+                                  Theme.of(context).colorScheme.primary),
                               onPressed: () => _showAppointmentDialog(
                                   appointment: appointment),
                             ),
@@ -369,7 +403,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                     ),
                                     actions: [
                                       TextButton(
-                                        onPressed: () => Navigator.pop(context),
+                                        onPressed: () =>
+                                            Navigator.pop(context),
                                         child: const Text("Abbrechen"),
                                       ),
                                       TextButton(
@@ -381,6 +416,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                                 _getAppointmentsForDay(
                                                     _selectedDay!);
                                           });
+                                          _saveAppointments(); // ✅ speichern nach löschen
                                           Navigator.pop(context);
                                         },
                                         child: const Text("Löschen"),
@@ -410,24 +446,20 @@ class _CalendarScreenState extends State<CalendarScreen> {
           if (index == 2) return;
           switch (index) {
             case 0:
-              Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const DashboardScreen()));
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (_) => const DashboardScreen()));
               break;
             case 1:
               Navigator.pushReplacement(context,
-                  MaterialPageRoute(builder: (context) => const QuizScreen()));
+                  MaterialPageRoute(builder: (_) => const QuizScreen()));
               break;
             case 3:
               Navigator.pushReplacement(context,
-                  MaterialPageRoute(builder: (context) => ProgressScreen()));
+                  MaterialPageRoute(builder: (_) => ProgressScreen()));
               break;
             case 4:
-              Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const PaymentScreen()));
+              Navigator.pushReplacement(context,
+                  MaterialPageRoute(builder: (_) => const PaymentScreen()));
               break;
           }
         },
