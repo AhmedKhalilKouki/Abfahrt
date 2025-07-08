@@ -6,12 +6,10 @@ import 'user_repository.dart';
 import 'dashboard_screen.dart';
 import 'fee_repository.dart';
 
-// ** 1. A MORE ROBUST DATE FORMATTER **
 class DateInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
-    // If the user is deleting, allow it
     if (newValue.text.length < oldValue.text.length) {
       return newValue;
     }
@@ -75,7 +73,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       FeeRepository.addFee(
         title:
-            'Grundbetrag - ${DateFormat('MMM yyyy', 'de_DE').format(DateTime.now())}',
+        'Grundbetrag - ${DateFormat('MMM yyyy', 'de_DE').format(DateTime.now())}',
         category: 'Grundbetrag',
         date: DateTime.now(),
       );
@@ -85,7 +83,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         MaterialPageRoute(
           builder: (context) => const DashboardScreen(),
         ),
-        (Route<dynamic> route) => false,
+            (Route<dynamic> route) => false,
       );
     }
   }
@@ -100,7 +98,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           onPressed: () {
             Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute(builder: (context) => const DashboardScreen()),
-              (route) => false,
+                  (route) => false,
             );
           },
         ),
@@ -125,6 +123,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 32),
                 TextFormField(
                   controller: firstNameController,
+                  autofocus: true,
+                  textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
                     labelText: 'Vorname',
                     border: OutlineInputBorder(),
@@ -136,6 +136,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: lastNameController,
+                  textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
                     labelText: 'Nachname',
                     border: OutlineInputBorder(),
@@ -147,6 +148,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: dobController,
+                  textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
                     labelText: 'Geburtsdatum',
                     hintText: 'TT/MM/JJJJ',
@@ -171,6 +173,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: addressController,
+                  textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
                     labelText: 'Adresse',
                     border: OutlineInputBorder(),
@@ -182,6 +185,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: phoneController,
+                  textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
                     labelText: 'Telefonnummer',
                     border: OutlineInputBorder(),
@@ -217,11 +221,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     });
                   },
                   validator: (value) =>
-                      value == null ? 'Bitte wähle eine Klasse aus.' : null,
+                  value == null ? 'Bitte wähle eine Klasse aus.' : null,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: emailController,
+                  textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
                     labelText: 'E-Mail',
                     border: OutlineInputBorder(),
@@ -241,6 +246,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: passwordController,
                   obscureText: true,
+                  textInputAction: TextInputAction.done,
                   decoration: const InputDecoration(
                     labelText: 'Passwort',
                     border: OutlineInputBorder(),

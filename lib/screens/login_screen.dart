@@ -39,8 +39,10 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              const Text('Willkommen bei Abfahrt',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              const Text(
+                'Willkommen bei Abfahrt',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 8),
               Text(
                 'Deine Reise zum neuen Führerschein beginnt hier!',
@@ -67,6 +69,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(fontWeight: FontWeight.bold)),
               TextField(
                 controller: emailController,
+                autofocus: true,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
                 decoration: const InputDecoration(
                   hintText: 'Gib deine E-Mail-Adresse ein',
                   helperText: "Wir werden deine E-Mail niemals teilen.",
@@ -79,6 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
               TextField(
                 controller: passwordController,
                 obscureText: true,
+                textInputAction: TextInputAction.done,
                 decoration: const InputDecoration(
                   hintText: 'Gib dein Passwort ein',
                   helperText: "Mach es sicher!",
@@ -99,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => const DashboardScreen()),
-                          (Route<dynamic> route) => false,
+                              (Route<dynamic> route) => false,
                         );
                       } else {
                         showDialog(
